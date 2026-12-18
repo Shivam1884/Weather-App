@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A responsive weather dashboard with current conditions and a 7-day forecast.">
+  <title>SkyCast — Weather Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="SkyCast home"><span class="brand-mark">☀</span><span>skycast</span></a>
+      <div class="top-note"><span class="live-dot"></span> Live weather dashboard</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">WEATHER, MADE CLEAR</p>
+          <h1>Know the sky<br><span>before you step out.</span></h1>
+          <p class="intro">Current conditions and a simple 7-day outlook for any city.</p>
+        </div>
+        <form id="search-form" class="search-form" autocomplete="off">
+          <label class="sr-only" for="city-input">Search city</label>
+          <span class="search-icon">⌕</span>
+          <input id="city-input" type="search" placeholder="Search a city (e.g. Patna)" required>
+          <button type="submit">Search <span>→</span></button>
+        </form>
+      </section>
+
+      <div id="status" class="status" role="status" aria-live="polite">Search for a city to see its weather.</div>
+
+      <section id="weather-content" class="weather-content" hidden>
+        <div class="location-row">
+          <div><p class="eyebrow">CURRENT LOCATION</p><h2 id="place-name">—</h2><p id="local-time" class="muted">—</p></div>
+          <button id="unit-toggle" class="unit-toggle" type="button" aria-label="Switch temperature unit">°C <span>/</span> °F</button>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="current-card">
+            <div class="current-top"><span class="card-label">CURRENT WEATHER</span><span id="current-date" class="muted"></span></div>
+            <div class="current-main">
+              <div><div id="current-temp" class="temperature">—°</div><div id="current-description" class="condition">—</div></div>
+              <div id="current-icon" class="weather-icon" aria-hidden="true">☀️</div>
+            </div>
+            <p id="feels-like" class="muted">Feels like —</p>
+            <div class="current-bottom">
+              <div><span>H</span><strong id="high-temp">—</strong></div>
+              <div><span>L</span><strong id="low-temp">—</strong></div>
+              <div><span>UV INDEX</span><strong id="uv-index">—</strong></div>
+            </div>
+          </article>
+
+          <article class="details-card">
+            <div class="card-heading"><span class="card-label">TODAY'S DETAILS</span><span class="sparkle">✦</span></div>
+            <div class="detail-grid">
+              <div class="detail-item"><span class="detail-icon">💧</span><div><small>Humidity</small><strong id="humidity">—</strong></div></div>
+              <div class="detail-item"><span class="detail-icon">💨</span><div><small>Wind speed</small><strong id="wind">—</strong></div></div>
+              <div class="detail-item"><span class="detail-icon">🌡️</span><div><small>Feels like</small><strong id="detail-feels">—</strong></div></div>
+              <div class="detail-item"><span class="detail-icon">🌧️</span><div><small>Rain chance</small><strong id="rain">—</strong></div></div>
+            </div>
+          </article>
+        </div>
+
+        <section class="forecast-section">
+          <div class="section-heading"><div><p class="eyebrow">PLAN AHEAD</p><h2>7-day forecast</h2></div><span class="muted">Daily outlook</span></div>
+          <div id="forecast" class="forecast-grid"></div>
+        </section>
+      </section>
+    </main>
+
+    <footer><span>SkyCast</span><span>Weather data by Open-Meteo · No API key required</span></footer>
+  </div>
+</body>
+</html>
